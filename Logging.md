@@ -1,4 +1,5 @@
 ## Application Level
+
 ## Infrastructure Level
 Current Architecture: Syslog -> Rsyslog -> Logstash -> Elastic Search
 1. **Syslog -> Rsyslog**:
