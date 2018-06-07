@@ -1,5 +1,5 @@
 ## Application Level
-### MTLog Class 
+### MTLog Facade
 1. Implements `PSR Logger Interface` provides all the functionality that Monolog's Log facade performs .
 2. This generates syslog message via `syslog()` function in php . 
 3. We just use `stringify()` function in LineFormatter for stringifying the message and the context array we injected the processors in the MTLogger constructor it prepends the results to final message format so in future if you need to add the
