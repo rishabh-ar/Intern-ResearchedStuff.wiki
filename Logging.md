@@ -4,6 +4,12 @@
 2. This generates syslog message via `syslog()` function in php . 
 3. We just use `stringify()` function in LineFormatter for stringifying the message and the context array we injected the processors in the MTLogger constructor it prepends the results to final message format so in future if you need to add the
 values that should be prepended in the syslog message we have to modify the rsyslogd.conf file and add a rule for it also add it to the elasticsearch template as a field see below.
+### MTLog v/s Monolog
+| No. Of Logs | MTLog   | Monolog|
+|-------------|----------|--------------|
+|10000|0.421 sec| 1.005 sec|
+|50000|2.345 sec|5.338 sec|
+|100000|4.781 sec|10.829 sec|
 
 ### Why MTLog is faster than Monolog\Log? 
 Since we specify no formatter by ourselves, Monolog uses it's default formatter, the LineFormatter. 
@@ -96,7 +102,7 @@ Current Architecture: Syslog -> Rsyslog -> Logstash -> Elastic Search
                       queue.dequeuebatchsize="300"
                       action.resumeretrycount="-1")
                 ```  
-# **Configuring Nginix logs (Without using Rsyslog)** :
+## Configuring Nginix logs (Without using Rsyslog) :
 We can store the data in the ngnix access.log in Json format currently we have this format of storing ngnix log ` log_format main '$request_id $request_time $remote_addr - $remote_user '
                 '"$request" $status $body_bytes_sent '
                 '"$http_referer" "$http_user_agent"' ` we can store this in json format in ngnix's log .Then we will not 
