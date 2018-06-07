@@ -29,7 +29,7 @@ The `format` function of `NormalizerFormatter` is a recursive function that trie
 In the constructor of LineFormatter we specify the pattern in which want our messages to be in our case `%channel%.%level_name%: %message% %context% %extra%` now it also uses str_replace function for replacing the variable names with their value which is a costly `message_length * num_recordfields` overhead. Now since these things are not present in MTLog, it makes it faster. If we remove these functions from the Lineformatter Monolog's Log will perform as fast as our MTLog.
 
 ### Solution to our Problem
-Write another Formatter in Monolog which is very similar to the LineFormatter but instead of format function it uses stringify directly to convert the message and context to the string (omitting the pretty printing part) and then send it as a parameter in the syslog message 
+Write another Formatter in Monolog which is very similar to the LineFormatter but instead of format function it uses stringify directly to convert the message and context to the string (omitting the pretty printing part) and then add it to the list of formatters. 
 
 ## Infrastructure Level
 Current Architecture: Syslog -> Rsyslog -> Logstash -> Elastic Search
@@ -110,3 +110,12 @@ We can store the data in the ngnix access.log in Json format currently we have t
                 '"$request" $status $body_bytes_sent '
                 '"$http_referer" "$http_user_agent"' ` we can store this in json format in ngnix's log .Then we will not 
 need to specify the rulebase in our rsyslogd.conf file atleast for Ngnix
+
+### References
+1. [MTLog Code](https://github.com/media-net/mailtech-api/tree/feature/customLogger)
+2. [Monolog](https://github.com/Seldaek/monolog)
+3. [Rsyslog Propoerties](https://www.rsyslog.com/doc/master/configuration/properties.html)
+4. [mmnormalize](https://www.rsyslog.com/doc/mmnormalize.html)
+5. [Templates](https://www.rsyslog.com/doc/v8-stable/configuration/templates.html)
+6. [omelasticsearch](https://www.rsyslog.com/doc/v8-stable/configuration/modules/omelasticsearch.html)
+7. [Rsyslog queues](https://www.rsyslog.com/doc/v5-stable/concepts/queues.html) 
