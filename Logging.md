@@ -96,3 +96,8 @@ Current Architecture: Syslog -> Rsyslog -> Logstash -> Elastic Search
                       queue.dequeuebatchsize="300"
                       action.resumeretrycount="-1")
                 ```  
+# **Configuring Nginix logs (Without using Rsyslog)** :
+We can store the data in the ngnix access.log in Json format currently we have this format of storing ngnix log ` log_format main '$request_id $request_time $remote_addr - $remote_user '
+                '"$request" $status $body_bytes_sent '
+                '"$http_referer" "$http_user_agent"' ` we can store this in json format in ngnix's log .Then we will not 
+need to specify the rulebase in our rsyslogd.conf file atleast for Ngnix
