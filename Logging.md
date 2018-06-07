@@ -28,6 +28,9 @@ The `format` function of `NormalizerFormatter` is a recursive function that trie
 
 In the constructor of LineFormatter we specify the pattern in which want our messages to be in our case `%channel%.%level_name%: %message% %context% %extra%` now it also uses str_replace function for replacing the variable names with their value which is a costly `message_length * num_recordfields` overhead. Now since these things are not present in MTLog, it makes it faster. If we remove these functions from the Lineformatter Monolog's Log will perform as fast as our MTLog.
 
+### Solution to our Problem
+Write another Formatter in Monolog which is very similar to the LineFormatter but instead of format function it uses stringify directly to convert the message and context to the string (omitting the pretty printing part) and then send it as a parameter in the syslog message 
+
 ## Infrastructure Level
 Current Architecture: Syslog -> Rsyslog -> Logstash -> Elastic Search
 1. **Syslog -> Rsyslog**:
