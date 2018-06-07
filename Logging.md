@@ -1,4 +1,26 @@
 ## Application Level
+### MTLog Class 
+1. Implements `PSR Logger Interface` provides all the functionality that Monolog's Log facade performs .
+2. This generates syslog message via `syslog()` function in php . 
+3. We just use `stringify()` function in LineFormatter for stringifying the message and the context array we injected the processors in the MTLogger constructor it prepends the results to final message format so in future if you need to add the
+values that should be prepended in the syslog message we have to modify the rsyslogd.conf file and add a rule for it also add it to the elasticsearch template as a field see below.
+
+### Why MTLog is faster than Monolog\Log? 
+Since we specify no formatter by ourselves, Monolog uses it's default formatter, the LineFormatter. 
+```
+$record = array('message' => (string) $message,
+            'context' => $context,
+            'level' => $level,
+            'level_name' => $levelName,
+            'channel' => $this->name,
+            'datetime' => $ts,
+            'extra' => array()) 
+```
+Function calls: `AbstractProcessing Handler::handle()` -> `LineFormatter::format($record)` -> `NormalizerFormatter::format($record)` -> `NormalizerFormatter::normalize($record)` (recursive function)                                        
+
+The `format` function of `NormalizerFormatter` is a recursive function that tries to parse the objects of the class which don't have `__toString()` function defined. For E.g.- handling an n-dimensional array and writing it into a pretty format in the syslog. This recursive function overheads adds to the time. 
+
+In the constructor of LineFormatter we specify the pattern in which want our messages to be in our case `%channel%.%level_name%: %message% %context% %extra%` now it also uses str_replace function for replacing the variable names with their value which is a costly `message_length * num_recordfields` overhead. Now since these things are not present in MTLog, it makes it faster. If we remove these functions from the Lineformatter Monolog's Log will perform as fast as our MTLog.
 
 ## Infrastructure Level
 Current Architecture: Syslog -> Rsyslog -> Logstash -> Elastic Search
