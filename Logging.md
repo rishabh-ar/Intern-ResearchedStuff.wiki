@@ -105,6 +105,22 @@ Current Architecture: Syslog -> Rsyslog -> Logstash -> Elastic Search
                       queue.dequeuebatchsize="300"
                       action.resumeretrycount="-1")
                 ```  
+3. **Monitoring Rsyslog Internal Stats**: 
+     1. **impstats**: This module provides periodic output of rsyslog internal counters.
+
+          Sample Config
+          ```
+            module(
+              load="impstats"
+              interval="3"              # Time interval to generate stats (in seconds)
+              resetCounters="on"        # to get deltas (e.g. # of messages submitted in the last 10 seconds)
+              log.file="/tmp/stats"     # file to write those stats to
+              log.syslog="off"          # don't send stats through the normal processing pipeline. 
+            )
+
+          ```
+         You can analyze the logs using the Impstats Analyzer Online. Refer to [9]. 
+
 ## Configuring Nginix logs (Without using Rsyslog) :
 We can store the data in the ngnix access.log in Json format currently we have this format of storing ngnix log ` log_format main '$request_id $request_time $remote_addr - $remote_user '
                 '"$request" $status $body_bytes_sent '
@@ -119,3 +135,5 @@ need to specify the rulebase in our rsyslogd.conf file atleast for Ngnix
 5. [Templates](https://www.rsyslog.com/doc/v8-stable/configuration/templates.html)
 6. [omelasticsearch](https://www.rsyslog.com/doc/v8-stable/configuration/modules/omelasticsearch.html)
 7. [Rsyslog queues](https://www.rsyslog.com/doc/v5-stable/concepts/queues.html) 
+8. [impstats](https://www.rsyslog.com/doc/v8-stable/configuration/modules/impstats.html)
+9. [Online Impstats Analyzer](https://www.rsyslog.com/impstats-analyzer/)
