@@ -87,7 +87,7 @@ Current Architecture: Syslog -> Rsyslog -> Logstash -> Elastic Search
                     Above template specified that data will be written on the index `mailtechapi-date`. A new index will be created everyday.    
            4. **Writing to Elastic Search**: We write the entries to the elasticsearch via **omelasticsearch** module of  the ryslog which is compatible with ubuntu 14.04 (our current servers) . We can even specify bulkindex mode  in the omelasticsearch module also we can have dynamic index names as shown above. 
                
-                 Now just do this in your action of omelasticsearch module `searchIndex="elasticidx-laravel" dynSearchIndex="on" ` and we can do this similarly for the dynamic search type . Also we can specify the queue(where these entries are stored before being added to the ES) `type, size, dequeuebatchsize` and also we can specify `resumeretrycount` i.e number of times to if Elasticsearch is unreachable if it's set to -1 it  means to try indefinitely if the ES is down . 
+                 Now just do this in your action of omelasticsearch module `searchIndex="elasticidx-laravel" dynSearchIndex="on" ` and we can do this similarly for the dynamic search type . Also we can specify the queue(where these entries are stored before being added to the ES) `type, size, dequeuebatchsize` and also we can specify `resumeretrycount` i.e number of times to if Elasticsearch is unreachable if it's set to -1 it  means to try indefinitely if the ES is down . You can specify multiple ES servers, by making an array of servers instead of a single value and Rsyslog will itself load balance in between the servers in round robin fashion. 
 
                 For example : 
                 ``` 
