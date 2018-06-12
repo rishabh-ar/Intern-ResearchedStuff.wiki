@@ -121,6 +121,23 @@ Current Architecture: Syslog -> Rsyslog -> Logstash -> Elastic Search
           ```
          You can analyze the logs using the Impstats Analyzer Online. Refer to [9]. 
 
+4. **Rsyslog queues**: Currently, queues are used for the main message queue and for the actions. There are many queue modes. The most useful mode is the disk-assisted queue mode. It provides the features of both in-memory queues and the disk queues by defining 2 values, `highWatermark` and `lowWatermark`. If the queue size reaches high watermark elements, the queue begins to write data elements to disk. It does so until it reaches the low water mark elements. At this point, it stops writing until either high water mark is reached again or the on-disk queue becomes empty, in which case the queue reverts back to in-memory mode, only. While holding at the low watermark, new elements are actually enqueued in memory.
+       
+      Sample config for the main_queue
+      ```
+      main_queue(
+  	 queue.workerThreads="1"
+  	 queue.dequeuebatchSize="3000"
+  	 queue.type="linkedlist"
+  	 queue.spoolDirectory="/home/virus_/rsyslog_files"
+  	 queue.fileName="bachekuchlogsinmsgqueue"
+  	 queue.size="100000"
+  	 queue.saveOnShutdown="on"
+	 queue.highWatermark="50000"
+	 queue.lowWatermark="30000"
+      )
+      ```
+
 ## Configuring Nginix logs (Without using Rsyslog) :
 We can store the data in the ngnix access.log in Json format currently we have this format of storing ngnix log ` log_format main '$request_id $request_time $remote_addr - $remote_user '
                 '"$request" $status $body_bytes_sent '
