@@ -144,6 +144,21 @@ We can store the data in the ngnix access.log in Json format currently we have t
                 '"$http_referer" "$http_user_agent"' ` we can store this in json format in ngnix's log .Then we will not 
 need to specify the rulebase in our rsyslogd.conf file atleast for Ngnix
 
+## Test Results for using Architecture level changes
+
+Some test results for Laravel Logs. 
+
+| No. Of Logs Sent |  Queue used  | Max Queue Size | Batch Size| Time Taken|
+|-------------|----------|--------------|-------|------|
+|30000|linkedlist| 500|50|5m 26s|
+|50000|linkedlist| 60000|2000|19s|
+|100000|linkedlist| 60000|2000|31s|
+|200000|linkedlist| 60000|2000|1m 15s|
+|1000000|linkedlist| 60000|2000|4m 41s|
+|1000000|Disk-assisted| 60000|2000|160000 logs in 35m||
+
+In the last test, lowWatermark was 20000 elements and highWatermark was 50000 elements. As soon as the no. of elements in the queue crosses the highWatermark it starts writing the queue in disk thereby contributing to the overhead time. 
+
 ### References
 1. [MTLog Code](https://github.com/media-net/mailtech-api/tree/feature/customLogger)
 2. [Monolog](https://github.com/Seldaek/monolog)
